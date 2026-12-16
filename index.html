@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Explorer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #080018, #1c0640, #09001b);
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 35px 15px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #d9b8ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #c9b9df;
+        }
+
+        .planets {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .planet {
+            background: #241044;
+            border: 1px solid #7045a5;
+            border-radius: 15px;
+            padding: 25px;
+            width: 140px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: white;
+            font-size: 17px;
+        }
+
+        .planet:hover {
+            transform: translateY(-8px);
+            background: #42206c;
+        }
+
+        .planet-icon {
+            font-size: 45px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .info {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #7045a5;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            margin: 20px auto;
+            min-height: 100px;
+        }
+
+        #planetName {
+            color: #d9b8ff;
+        }
+
+        button {
+            background: #a66cff;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 15px;
+        }
+
+        button:hover {
+            background: #8043d5;
+        }
+
+        footer {
+            padding: 25px;
+            color: #a99abb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🚀 Cosmic Explorer</h1>
+        <p class="subtitle">A little journey through our amazing universe.</p>
+        <p>Choose a planet to explore!</p>
+    </header>
+
+    <section class="planets">
+
+        <button class="planet" onclick="showPlanet('Mercury')">
+            <span class="planet-icon">🌑</span>
+            Mercury
+        </button>
+
+        <button class="planet" onclick="showPlanet('Venus')">
+            <span class="planet-icon">🟡</span>
+            Venus
+        </button>
+
+        <button class="planet" onclick="showPlanet('Earth')">
+            <span class="planet-icon">🌍</span>
+            Earth
+        </button>
+
+        <button class="planet" onclick="showPlanet('Mars')">
+            <span class="planet-icon">🔴</span>
+            Mars
+        </button>
+
+        <button class="planet" onclick="showPlanet('Jupiter')">
+            <span class="planet-icon">🟠</span>
+            Jupiter
+        </button>
+
+    </section>
+
+    <section class="info">
+        <h2 id="planetName">Welcome, Explorer!</h2>
+        <p id="planetFact">
+            Select any planet above to discover something interesting.
+        </p>
+    </section>
+
+    <button onclick="resetExplorer()">Explore Again</button>
+
+    <footer>
+        <p>Made with ❤️ by a Future Developer</p>
+    </footer>
+
+    <script>
+        function showPlanet(planet) {
+
+            let facts = {
+                Mercury: "Mercury is the closest planet to the Sun.",
+                Venus: "Venus is the hottest planet in our solar system.",
+                Earth: "Earth is the only known planet with life.",
+                Mars: "Mars is known as the Red Planet.",
+                Jupiter: "Jupiter is the largest planet in our solar system."
+            };
+
+            document.getElementById("planetName").innerText = planet;
+
+            document.getElementById("planetFact").innerText = facts[planet];
+        }
+
+        function resetExplorer() {
+            document.getElementById("planetName").innerText =
+                "Welcome, Explorer!";
+
+            document.getElementById("planetFact").innerText =
+                "Select any planet above to discover something interesting.";
+        }
+    </script>
+
+</body>
+</html>
